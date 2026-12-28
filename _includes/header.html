@@ -14,13 +14,17 @@
               <span>{{ product.title }}<small>{{ product.category }}</small></span>
             </a>
           {% endfor %}
+          <div class="upcoming-product">
+            {% include icon.html name="surface" %}
+            <span>OpenISAC-RIS<small>Coming soon</small></span>
+          </div>
         </div>
       </details>
       <a href="{{ '/#research' | relative_url }}" data-section="research">Research</a>
       <a href="{{ '/#team' | relative_url }}" data-section="team">Team</a>
     </nav>
-    <a class="github-link" href="{{ site.organization_url }}">
-      {% include icon.html name="github" %} GitHub {% include icon.html name="external" %}
+    <a class="github-link" href="{{ site.organization_url }}" aria-label="GitHub">
+      {% include icon.html name="github" %} <span>GitHub</span> {% include icon.html name="external" %}
     </a>
     <button class="menu-toggle icon-button" type="button" hidden aria-expanded="false" aria-label="Navigation menu" aria-controls="navigation">
       {% include icon.html name="menu" %}{% include icon.html name="close" %}

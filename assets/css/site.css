@@ -65,12 +65,12 @@ h3 { font-size: 22px; }
   background: #050b15f5;
   border-bottom: 1px solid #182333;
 }
-.navbar, .brand, .navigation, .navigation > a, .menu-panel a, .github-link, .product-menu summary {
+.navbar, .brand, .navigation, .navigation > a, .menu-panel > *, .github-link, .product-menu summary {
   display: flex;
   align-items: center;
 }
 .navbar { height: calc(var(--header) - 1px); justify-content: space-between; }
-.brand { gap: 10px; font-size: 25px; font-weight: 700; color: var(--ink); letter-spacing: -.045em; }
+.brand { gap: 10px; font-size: 25px; font-weight: 700; color: var(--ink); letter-spacing: -.045em; white-space: nowrap; }
 .navigation { gap: clamp(24px, 3vw, 48px); height: 100%; font-size: 15px; color: #c5cedb; }
 .navigation > a, .product-menu, .product-menu summary { position: relative; height: 100%; }
 .navigation a:hover, summary:hover, .navigation [aria-current] { color: var(--accent); }
@@ -96,10 +96,11 @@ details[open] summary .icon { transform: rotate(180deg); }
   border-radius: 12px;
   box-shadow: 0 18px 50px #0006;
 }
-.menu-panel a { gap: 14px; padding: 12px 16px; border-radius: 7px; font-weight: 600; color: var(--ink); }
+.menu-panel > * { gap: 14px; padding: 12px 16px; border-radius: 7px; font-weight: 600; color: var(--ink); }
 .menu-panel a:hover { background: #122136; }
 .menu-panel small { display: block; font-weight: 400; color: var(--subtle); }
 .menu-panel .icon { color: var(--accent); width: 24px; height: 24px; }
+.menu-panel .upcoming-product { --accent: var(--subtle); color: var(--body); }
 .github-link { gap: 10px; padding: 8px 15px; border: 1px solid #364459; font-size: 14px; border-radius: 8px; font-weight: 600; color: var(--ink); }
 .github-link .icon:first-child { width: 19px; height: 19px; }
 .github-link .icon:last-child { width: 16px; }
@@ -144,10 +145,15 @@ details[open] summary .icon { transform: rotate(180deg); }
   text-transform: uppercase;
   color: var(--accent);
 }
-.eyebrow::before { content: ""; width: 32px; height: 2px; background: currentColor; }
+.eyebrow::before, .labs-link::before { content: ""; width: 32px; height: 2px; background: var(--accent); }
+.labs-link { display: flex; align-items: center; gap: .3em; font-size: 15px; }
+.labs-link::before { margin-right: 6px; }
+.labs-link a { display: inline-flex; align-items: center; gap: 4px; min-height: 24px; color: var(--accent); font-weight: 600; }
+.labs-link a:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+.labs-link .icon { width: 1em; height: 1em; }
 .hero h1 {
   margin: 20px 0 14px -.045em;
-  font-size: clamp(78px, 7.3vw, 112px);
+  font-size: clamp(56px, 6.3vw, 96px);
   line-height: 1.03;
   letter-spacing: -.062em;
 }
@@ -158,7 +164,8 @@ details[open] summary .icon { transform: rotate(180deg); }
   color: transparent;
 }
 .tagline { font-size: clamp(22px, 1.95vw, 30px); color: #edf4ff; letter-spacing: -.035em; line-height: 1.3; }
-.lead { font-size: clamp(17px, 1.31vw, 20px); line-height: 1.65; max-width: min(39vw, 518px); margin-top: 18px; text-wrap: pretty; }
+.lead { font-size: clamp(17px, 1.31vw, 20px); line-height: 1.65; max-width: min(39vw, 518px); margin-top: 18px; text-wrap: balance; }
+.lead span { white-space: nowrap; }
 .actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 32px; }
 .button {
   display: inline-flex;
@@ -214,7 +221,7 @@ details[open] summary .icon { transform: rotate(180deg); }
 .category { font-size: 12px; gap: 10px; letter-spacing: .115em; }
 .category .icon { width: 23px; height: 23px; }
 .product-card h3 { font-size: clamp(26px, 2.15vw, 32px); margin-top: 4px; }
-.card-copy { width: 59%; flex-grow: 1; line-height: 1.6; font-size: clamp(15px, 1.12vw, 17px); text-wrap: pretty; }
+.card-copy { width: 59%; flex-grow: 1; line-height: 1.6; font-size: clamp(15px, 1.12vw, 17px); text-wrap: balance; }
 .text-link { color: var(--accent); font-weight: 600; display: inline-flex; align-items: center; gap: 9px; font-size: 15px; }
 .text-link .icon { transition: transform .2s; }
 .text-link:hover .icon, .product-card:hover .text-link .icon { transform: translateX(4px); }
@@ -390,7 +397,7 @@ dialog form { position: absolute; right: 12px; top: 12px; }
 @media (min-width: 901px) and (max-height: 810px) {
   :root { --header: 70px; }
   .hero .wrap { padding-block: 44px 40px; }
-  .hero h1 { font-size: clamp(74px, 6.6vw, 92px); margin-block: 16px 12px; }
+  .hero h1 { font-size: clamp(56px, 6.1vw, 88px); margin-block: 16px 12px; }
   .lead { margin-top: 16px; }
   .actions { margin-top: 26px; }
   .affiliation { margin-top: 24px; }
@@ -404,7 +411,7 @@ dialog form { position: absolute; right: 12px; top: 12px; }
   .brand img { width: 36px; }
   .navigation { gap: 22px; font-size: 14px; }
   .github-link { padding: 7px 12px; gap: 8px; }
-  .hero h1 { font-size: 72px; }
+  .hero h1 { font-size: 6.8vw; }
   .hero .wrap { padding-block: 52px 42px; }
   .hero::before { background: linear-gradient(90deg, #040a16 25%, #040a16e0 47%, transparent 70%), linear-gradient(0deg, #050b15c9, transparent 22%); }
   .tagline { font-size: 20px; }
@@ -470,11 +477,12 @@ dialog form { position: absolute; right: 12px; top: 12px; }
     object-position: center 28%;
     mask-image: linear-gradient(180deg, transparent, black 13%, black 85%, #0007);
   }
-  .hero h1 { font-size: min(17.1vw, 88px); margin-block: 16px 12px; }
+  .hero h1 { font-size: min(12vw, 86px); margin-block: 16px 12px; }
+  .labs-link { font-size: 14px; }
   .tagline { font-size: clamp(16px, 4.65vw, 25px); text-wrap: balance; }
   .lead { max-width: 520px; margin-top: 14px; }
   .eyebrow { font-size: 11px; gap: 10px; letter-spacing: .13em; }
-  .eyebrow::before { width: 24px; }
+  .eyebrow::before, .labs-link::before { width: 24px; }
   .actions { margin-top: 24px; }
   .affiliation { font-size: 12px; gap: 6px; margin-top: 24px; }
   .product-grid { margin-top: 22px; }
@@ -515,6 +523,8 @@ dialog form { position: absolute; right: 12px; top: 12px; }
   dialog { padding: 28px 22px; }
 }
 @media (max-width: 450px) {
+  .github-link span { display: none; }
+  .github-link { justify-content: center; padding: 0; width: 40px; height: 40px; }
   .testbed-panel { padding: 18px; }
   .nr-bands { padding-inline: 6px; }
   .lightbox { max-height: 94dvh; }
@@ -522,7 +532,6 @@ dialog form { position: absolute; right: 12px; top: 12px; }
 @media (max-width: 375px) {
   .brand { font-size: 20px; }
   .brand img { width: 30px; }
-  .github-link { padding: 6px 9px; }
   .menu-toggle { margin-left: 5px; }
   .eyebrow { letter-spacing: .1em; font-size: 10px; }
   .affiliation { font-size: 11px; }

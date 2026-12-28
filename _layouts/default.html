@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ page.title | escape }}{% unless page.navigation == 'overview' %} | {{ site.title }}{% endunless %}</title>
+  <title>{{ page.title | escape }}{% unless page.navigation == 'overview' or page.title == site.title %} | {{ site.title | escape }}{% endunless %}</title>
   <meta name="description" content="{{ page.description | default: site.description | escape }}">
   <meta name="theme-color" content="#050b15">
   <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/mark.svg' | relative_url }}">

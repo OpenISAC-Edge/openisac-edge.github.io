@@ -2,11 +2,11 @@
   <form method="dialog"><button class="icon-button" aria-label="Close">{% include icon.html name="close" %}</button></form>
   <p class="eyebrow">WINGS Lab</p>
   <h2 id="demo-title">Request a demo</h2>
-  <p>Want to see OpenISAC on a 5G testbed? Email our team with your affiliation and what you’d like to explore.</p>
+  <p>Want to see {{ site.title }} on a 5G testbed? Email our team with your affiliation and what you’d like to explore.</p>
   <div class="email-row">
-    <a href="mailto:{{ site.contact }}?subject=OpenISAC%20demo%20request">{{ site.contact }}</a>
+    <a href="mailto:{{ site.contact }}?subject={{ site.title | uri_escape }}%20demo%20request">{{ site.contact }}</a>
     <button class="icon-button" type="button" data-copy="{{ site.contact }}" aria-label="Copy email address" hidden>{% include icon.html name="copy" %}</button>
     <span role="status"></span>
   </div>
-  <a class="button primary" href="mailto:{{ site.contact }}?subject=OpenISAC%20demo%20request">{% include icon.html name="mail" %} Write an email</a>
+  <a class="button primary" href="mailto:{{ site.contact }}?subject={{ site.title | uri_escape }}%20demo%20request">{% include icon.html name="mail" %} Write an email</a>
 </dialog>

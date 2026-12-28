@@ -6,7 +6,7 @@
         {% for product in products %}
           <a href="{{ product.url | relative_url }}">{{ product.title }}</a>
         {% endfor %}
-        <a href="mailto:{{ site.contact }}?subject=Contributing%20to%20OpenISAC">Contribute</a>
+        <a href="mailto:{{ site.contact }}?subject=Contributing%20to%20{{ site.title | uri_escape }}">Contribute</a>
         <a href="{{ site.organization_url }}">GitHub {% include icon.html name="external" %}</a>
       </nav>
     </div>

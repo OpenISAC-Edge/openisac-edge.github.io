@@ -1,6 +1,6 @@
-# OpenISAC website
+# OpenISAC-Edge website
 
-A local Jekyll showcase for OpenISAC-Edge and OpenISAC-CSI. It uses the GitHub Pages gem and serves its own fonts, images, CSS, and JavaScript.
+A Jekyll showcase for OpenISAC-Edge and OpenISAC-CSI, part of [OpenISAC Labs](https://openisac.github.io/). It uses the GitHub Pages gem and serves its own fonts, images, CSS, and JavaScript.
 
 ## Preview
 
@@ -19,6 +19,8 @@ Use `bundle exec jekyll build --strict_front_matter` to check the site. Jekyll w
 | `_includes/`     | Reusable navigation, sections, icons, dialogs, and footer                                                                           |
 | `_data/team.yml` | Team names, roles, profile links, and portrait filenames                                                                            |
 | `assets/`        | Local styles, scripts, Inter fonts and license, illustrations, screenshots, and animations                                          |
+
+OpenISAC-RIS appears only in the Products menu. When its page is ready, remove the placeholder in `_includes/header.html` and add the product to `_products/`.
 
 The Edge page covers the srsRAN_4G extensions for standalone NR bands, channel emulation, and uplink load control with `isacue`.
 
