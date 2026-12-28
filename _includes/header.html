@@ -1,0 +1,29 @@
+<header class="site-header">
+  <div class="wrap navbar">
+    {% include brand.html %}
+    <nav class="navigation" id="navigation" aria-label="Main">
+      <a href="{{ '/#overview' | relative_url }}" data-section="overview"{% if page.navigation == 'overview' %} aria-current="page"{% endif %}>Overview</a>
+      <details class="product-menu">
+        <summary data-section="products"{% if page.navigation == 'products' %} aria-current="true"{% endif %}>
+          Products {% include icon.html name="chevron" %}
+        </summary>
+        <div class="menu-panel">
+          {% for product in products %}
+            <a href="{{ product.url | relative_url }}" class="theme-{{ product.slug }}"{% if page.url == product.url %} aria-current="page"{% endif %}>
+              {% include icon.html name=product.icon %}
+              <span>{{ product.title }}<small>{{ product.category }}</small></span>
+            </a>
+          {% endfor %}
+        </div>
+      </details>
+      <a href="{{ '/#research' | relative_url }}" data-section="research">Research</a>
+      <a href="{{ '/#team' | relative_url }}" data-section="team">Team</a>
+    </nav>
+    <a class="github-link" href="{{ site.organization_url }}">
+      {% include icon.html name="github" %} GitHub {% include icon.html name="external" %}
+    </a>
+    <button class="menu-toggle icon-button" type="button" hidden aria-expanded="false" aria-label="Navigation menu" aria-controls="navigation">
+      {% include icon.html name="menu" %}{% include icon.html name="close" %}
+    </button>
+  </div>
+</header>

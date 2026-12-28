@@ -1,0 +1,15 @@
+<section class="wrap team" id="team" aria-labelledby="team-title">
+  <h2 class="section-title" id="team-title">Founding team</h2>
+  <p>WINGS Lab, University of Hawaiʻi at Mānoa</p>
+  <div class="people">
+    {% for person in site.data.team %}
+      <a href="{{ person.url }}">
+        <div class="portrait">
+          <img width="112" height="112" loading="lazy" src="{{ '/assets/images/team/' | append: person.photo | append: '.webp' | relative_url }}" alt="">
+        </div>
+        <h3>{{ person.name }}</h3>
+        <span>{{ person.role }} · {{ person.position }}</span>
+      </a>
+    {% endfor %}
+  </div>
+</section>

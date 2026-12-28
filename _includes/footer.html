@@ -1,0 +1,18 @@
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-links">
+      {% include brand.html %}
+      <nav aria-label="Footer">
+        {% for product in products %}
+          <a href="{{ product.url | relative_url }}">{{ product.title }}</a>
+        {% endfor %}
+        <a href="mailto:{{ site.contact }}?subject=Contributing%20to%20OpenISAC">Contribute</a>
+        <a href="{{ site.organization_url }}">GitHub {% include icon.html name="external" %}</a>
+      </nav>
+    </div>
+    <div class="credits">
+      <p>© {{ site.time | date: '%Y' }} WINGS Lab <span>·</span> University of Hawaiʻi at Mānoa</p>
+      <a href="mailto:{{ site.contact }}">{{ site.contact }}</a>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,96 @@
+---
+title: OpenISAC-CSI
+short_name: CSI
+order: 2
+category: CSI visualization
+icon: pulse
+art: /assets/images/csi.svg
+summary: A desktop app to visualize, record, and replay CSI from OpenISAC-Edge.
+description: See how motion changes a 5G signal. This desktop app for Linux and Windows lets you visualize, record, and replay channel state information (CSI) from OpenISAC-Edge.
+repository: https://github.com/OpenISAC-Edge/OpenISAC-CSI
+features:
+  - title: Reuse radio settings
+    icon: sliders
+    text: Load the base station’s configuration file or enter its settings manually. Use one saved profile for live reception and replay.
+  - title: Follow one signal
+    icon: frame
+    text: See a device’s equalized symbols alongside its 3D CSI trace. Select one subcarrier to track changes over time.
+  - title: Compare Doppler views
+    icon: pulse
+    text: Zoom in on the same frequencies in the spectrum and spectrogram. Adjust the color scale or let it adapt to the signal.
+modes:
+  - id: live
+    name: Live reception
+    description: Connect to an OpenISAC-Edge base station to see CSI in real time.
+    highlights:
+      - Choose a saved base station by name.
+      - Rotate the 3D view and zoom in on Doppler peaks as the signal changes.
+      - Record the full stream with or without a timer.
+    file: n78-live.webp
+    alt: OpenISAC-CSI records a live n78 uplink as the 3D channel trace and Doppler plots update.
+    caption: n78 · Live recording
+  - id: offline
+    name: Offline replay
+    description: Revisit a saved recording without reconnecting to the testbed.
+    highlights:
+      - Pause, restart, or jump to any moment.
+      - Adjust playback speed from 0.25× to 4×. Doppler readings stay the same.
+      - Export CSI for analysis in Python.
+    file: n78-offline.webp
+    alt: The playback timeline advances as OpenISAC-CSI replays the saved n78 uplink at its original speed.
+    caption: n78 · Replay at 1×
+emulations:
+  - name: Constant Doppler
+    description: A fixed shift keeps the bright stripe in the spectrogram at the same frequency as new measurements arrive.
+    file: n257-constant-2hz.webp
+    alt: The n257 spectrogram shows a straight band at +2 Hz while the 3D CSI trace forms a spiral.
+    caption: n257 · Fixed shift of +2 Hz
+  - name: Sinusoidal Doppler
+    description: Back-and-forth motion makes the bright stripe sweep between negative and positive frequencies.
+    file: n257-sinusoidal-5hz.webp
+    alt: The bright band in the n257 spectrogram curves back and forth between −5 Hz and +5 Hz.
+    caption: n257 · ±5 Hz sweep
+  - name: Moving object
+    description: The signal arrives at a higher frequency as the object approaches the receiver and a lower frequency as it moves away.
+    file: n257-train.webp
+    alt: The n257 spectrogram shows the Doppler shift changing direction as an object passes the receiver.
+    caption: n257 · 750 Hz Doppler profile
+---
+{% include features.html %}
+
+<div class="detail-section receiver-modes" id="receiver-modes">
+  <p class="eyebrow">Receiver modes</p>
+  {% for mode in page.modes %}
+    <section class="receiver-mode" id="{{ mode.id }}" aria-labelledby="{{ mode.id }}-title">
+      <header>
+        <h2 id="{{ mode.id }}-title">{{ mode.name }}</h2>
+        <p>{{ mode.description }}</p>
+      </header>
+      {% include csi-demo.html clip=mode %}
+      <ul>
+        {% for highlight in mode.highlights %}
+          <li>{% include icon.html name="check" %} {{ highlight }}</li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</div>
+
+<section class="detail-section channel-demos" id="emulation" aria-labelledby="emulation-title">
+  <p class="eyebrow">Channel emulation</p>
+  <h2 id="emulation-title">Doppler on a 28 GHz mmWave uplink</h2>
+  {% for profile in page.emulations %}
+    <div class="channel-demo">
+      <div>
+        <h3>{{ profile.name }}</h3>
+        <p>{{ profile.description }}</p>
+      </div>
+      {% include csi-demo.html clip=profile %}
+    </div>
+  {% endfor %}
+</section>
+
+<dialog class="lightbox" aria-label="Enlarged receiver demo">
+  <form method="dialog"><button class="icon-button" aria-label="Close">{% include icon.html name="close" %}</button></form>
+  <a class="full-size" target="_blank" rel="noopener">Open original animation {% include icon.html name="external" %}</a>
+</dialog>

@@ -1,0 +1,17 @@
+{% assign animation = include.clip.file | prepend: '/assets/demos/' | relative_url %}
+<figure class="demo-clip" data-name="{{ include.clip.name | escape }}">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="{{ include.clip.file | prepend: '/assets/demos/posters/' | relative_url }}">
+    <img src="{{ animation }}" width="1280" height="720" alt="{{ include.clip.alt | escape }}" loading="lazy" decoding="async">
+  </picture>
+  <figcaption>
+    <span>{{ include.clip.caption }}</span>
+    <button class="clip-toggle" type="button" hidden>
+      <span class="play">{% include icon.html name="play" %} Play</span>
+      <span class="stop">{% include icon.html name="stop" %} Stop</span>
+    </button>
+    <a class="clip-open icon-button" href="{{ animation }}" aria-label="Enlarge {{ include.clip.name | downcase | escape }} demo" title="Enlarge demo">
+      {% include icon.html name="expand" %}
+    </a>
+  </figcaption>
+</figure>

@@ -1,0 +1,9 @@
+<section class="detail-section features" aria-label="{{ page.title }} capabilities">
+  {% for feature in page.features %}
+    <div>
+      {% include icon.html name=feature.icon %}
+      <h2>{{ feature.title }}</h2>
+      <p>{{ feature.text }}</p>
+    </div>
+  {% endfor %}
+</section>

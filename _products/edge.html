@@ -1,0 +1,97 @@
+---
+title: OpenISAC-Edge
+short_name: Edge
+order: 1
+category: 5G RAN stack
+icon: antenna
+art: /assets/images/edge.svg
+summary: An OCUDU fork that streams uplink CSI and equalized symbols from a 5G base station.
+description: OpenISAC-Edge extends the OCUDU 5G radio access network. As devices transmit, the base station streams channel state information (CSI) and equalized symbols for sensing experiments.
+repository: https://github.com/OpenISAC-Edge/OpenISAC-Edge
+features:
+  - title: Per-subcarrier CSI
+    icon: layers
+    text: The base station extracts a complex channel estimate for each allocated uplink subcarrier, separately for each receive port and transmit layer.
+  - title: Radio context
+    icon: frame
+    text: Each channel estimate carries the device identifier, slot, symbol, and subcarrier spacing. Researchers can follow the same radio path across transmissions.
+  - title: Real-time streaming
+    icon: antenna
+    text: The base station streams CSI and equalized symbols to OpenISAC-CSI for live analysis on a separate computer.
+---
+{% include features.html %}
+
+<section class="detail-section testbed" id="standalone" aria-labelledby="standalone-title">
+  <div>
+    <p class="eyebrow">Testbed extensions</p>
+    <h2 id="standalone-title">5G Standalone on srsUE</h2>
+    <p>We extended srsRAN 4G’s support for 5G Standalone (SA) mode so srsUE can connect to OpenISAC-Edge on two additional NR bands.</p>
+    <p>Researchers can use the same UE software to compare CSI across sub-6 GHz and 28 GHz mmWave testbeds.</p>
+  </div>
+  <dl class="testbed-panel nr-bands" aria-label="Added NR bands and channel bandwidths">
+    <div>
+      <dt>n78</dt>
+      <dd>FR1 (10–100 MHz BW) · Sub-6</dd>
+    </div>
+    <div>
+      <dt>n257</dt>
+      <dd>FR2 (50–400 MHz BW) · 28 GHz mmWave</dd>
+    </div>
+  </dl>
+</section>
+
+<section class="detail-section testbed" id="emulation" aria-labelledby="emulation-title">
+  <div>
+    <p class="eyebrow">Testbed extensions</p>
+    <h2 id="emulation-title">5G NR channel emulation</h2>
+    <p>OpenISAC-Edge supports repeatable ISAC simulations on the same 5G uplink that carries user data. Researchers can replay a motion trace under different channel conditions and compare the resulting Doppler signatures in OpenISAC-CSI.</p>
+    <p>The emulator lets researchers vary Doppler shifts, additive white Gaussian noise (AWGN), and multipath fading independently on the uplink and downlink. It supports EPA, EVA, and ETU fading profiles.</p>
+  </div>
+  <div class="testbed-panel">
+    <h3>Doppler modes</h3>
+    <dl class="testbed-modes">
+      <div>
+        <dt>Constant</dt>
+        <dd>Applies a fixed frequency shift.</dd>
+      </div>
+      <div>
+        <dt>Sinusoidal</dt>
+        <dd>Models periodic back-and-forth motion.</dd>
+      </div>
+      <div>
+        <dt>High-speed train</dt>
+        <dd>Models the changing shift as a train approaches and passes.</dd>
+      </div>
+      <div>
+        <dt>CSV replay</dt>
+        <dd>Reproduces a custom Doppler trace over time.</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="detail-section testbed" id="isacue" aria-labelledby="isacue-title">
+  <div>
+    <p class="eyebrow">Testbed extensions</p>
+    <h2 id="isacue-title">Uplink load with isacue</h2>
+    <p>Researchers can test CSI collection under light or heavy traffic, even when apps are idle. The device generates and reuses test data locally to save processing time.</p>
+    <p>For testbed validation, isacue lets researchers set a target from 0% to 100% of the carrier’s uplink resources. It also shows how much the base station assigns.</p>
+  </div>
+  <div class="testbed-panel">
+    <h3>Traffic modes</h3>
+    <dl class="testbed-modes">
+      <div>
+        <dt>Exclusive</dt>
+        <dd>Replaces outgoing app traffic with test traffic on the selected connection.</dd>
+      </div>
+      <div>
+        <dt>Adaptive</dt>
+        <dd>Counts app traffic toward the target and fills the gap with test traffic.</dd>
+      </div>
+      <div>
+        <dt>Additive</dt>
+        <dd>Requests the full test load in addition to any traffic from apps.</dd>
+      </div>
+    </dl>
+  </div>
+</section>

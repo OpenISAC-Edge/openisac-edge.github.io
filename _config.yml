@@ -1,0 +1,31 @@
+title: OpenISAC
+description: Open-source tools for integrated sensing and communication from WINGS Lab at the University of Hawaiʻi at Mānoa. Capture and visualize uplink CSI on 5G networks.
+lang: en
+url: ""
+baseurl: ""
+theme: null
+
+organization_url: https://github.com/OpenISAC-Edge
+research_url: https://luna-xue.github.io/pages/open-source/openisac-edge/
+lab_url: https://luna-xue.github.io/
+contact: xxue@hawaii.edu
+
+collections:
+  products:
+    output: true
+    permalink: /products/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: products
+    values:
+      layout: product
+      navigation: products
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - vendor
+  - .checks

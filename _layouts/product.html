@@ -1,0 +1,27 @@
+---
+layout: default
+---
+<article class="wrap product theme-{{ page.slug }}">
+  <a class="back" href="{{ '/#products' | relative_url }}">{% include icon.html name="back" %} All products</a>
+  <header class="product-hero">
+    <div>
+      <p class="category">{% include icon.html name=page.icon %} {{ page.category }}</p>
+      <h1>{{ page.title }}</h1>
+      <p>{{ page.description }}</p>
+      <div class="actions">
+        <a class="button primary" href="{{ page.repository }}">{% include icon.html name="github" %} View on GitHub</a>
+        {% include demo-link.html %}
+      </div>
+    </div>
+    <img src="{{ page.art | relative_url }}" width="480" height="450" alt="">
+  </header>
+  {{ content }}
+  {% for product in site.products %}
+    {% unless page.url == product.url %}
+      <div class="companion theme-{{ product.slug }}">
+        <p>{% include icon.html name=product.icon %} {{ product.category }}</p>
+        <a href="{{ product.url | relative_url }}">Explore {{ product.title }} {% include icon.html name="arrow" %}</a>
+      </div>
+    {% endunless %}
+  {% endfor %}
+</article>
